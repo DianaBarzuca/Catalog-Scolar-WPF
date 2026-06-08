@@ -1,0 +1,325 @@
+﻿<Window x:Class="Proiect.Views.DashboardAdminView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Panou Administrator" Height="700" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#F0F2F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="#2C3E50" Grid.Row="0">
+            <Grid Margin="20,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="⚙️ Panou de Control Administrator" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                </StackPanel>
+
+                <Button Content="🚪 Deconectare" 
+                        Command="{Binding DeconectareCommand}" 
+                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" 
+                        Background="#E74C3C" Foreground="White" BorderThickness="0" Padding="15,8" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="14" FontWeight="Bold" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="20" Background="Transparent" BorderThickness="0">
+
+            <TabControl.Resources>
+                <Style TargetType="TabItem">
+                    <Setter Property="FontSize" Value="16"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TabItem">
+                                <Border x:Name="TabBorder" Padding="20,10" Background="White" 
+                                        BorderBrush="#E0E0E0" BorderThickness="1,1,1,0" 
+                                        CornerRadius="6,6,0,0" Margin="0,0,5,0">
+                                    <ContentPresenter ContentSource="Header" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="TabBorder" Property="Background" Value="#2980B9"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="False">
+                                        <Setter Property="Foreground" Value="#34495E"/>
+                                    </Trigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="TabBorder" Property="Cursor" Value="Hand"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </TabControl.Resources>
+
+            <TabItem Header="👥 Conturi Utilizatori">
+                <Border Background="White" CornerRadius="0,8,8,8" Padding="20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="250"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Adaugă Utilizator Nou" FontSize="18" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+                            <TextBlock Text="Nume utilizator (Username):" Foreground="#7F8C8D" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding UsernameNou, UpdateSourceTrigger=PropertyChanged}" Padding="8" Margin="0,0,0,15"/>
+
+                            <TextBlock Text="Parolă:" Foreground="#7F8C8D" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding ParolaNoua, UpdateSourceTrigger=PropertyChanged}" Padding="8" Margin="0,0,0,15"/>
+
+                            <TextBlock Text="Rol:" Foreground="#7F8C8D" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <ComboBox SelectedIndex="{Binding IndexRolNou}" Padding="8" Margin="0,0,0,20">
+                                <ComboBoxItem Content="Elev"/>
+                                <ComboBoxItem Content="Profesor"/>
+                                <ComboBoxItem Content="Administrator"/>
+                            </ComboBox>
+
+                            <Button Content="Adaugă Utilizator" Command="{Binding AdaugaUtilizatorCommand}" Background="#2ECC71" Foreground="White" Padding="10" FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
+                        </StackPanel>
+
+                        <Grid Grid.Column="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0" Background="#F8F9FA" Padding="10" Margin="0,0,0,15" CornerRadius="4">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Filtru Rol:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#7F8C8D" Margin="0,0,10,0"/>
+
+                                    <ComboBox SelectedValue="{Binding FiltruRolSelectat, UpdateSourceTrigger=PropertyChanged}" SelectedValuePath="Content" Width="130" Padding="5" Margin="0,0,25,0" Cursor="Hand">
+                                        <ComboBoxItem Content="Toate" IsSelected="True"/>
+                                        <ComboBoxItem Content="Elev"/>
+                                        <ComboBoxItem Content="Profesor"/>
+                                        <ComboBoxItem Content="Administrator"/>
+                                    </ComboBox>
+
+                                    <CheckBox Content="Sortează A-Z (Username)" IsChecked="{Binding SortareAlfabetica, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="14" Foreground="#34495E" Cursor="Hand"/>
+                                </StackPanel>
+                            </Border>
+
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding ListaUtilizatori}" AutoGenerateColumns="False" CanUserAddRows="False" Background="White" RowHeight="35" HeadersVisibility="Column">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                                    <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="*"/>
+                                    <DataGridTextColumn Header="Rol" Binding="{Binding Rol}" Width="150"/>
+                                    <DataGridTemplateColumn Width="70">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Content="Șterge" Command="{Binding DataContext.StergeUtilizatorCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" Background="#E74C3C" Foreground="White" BorderThickness="0" Padding="5,2" Cursor="Hand"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </TabItem>
+
+            <TabItem Header="🏫 Gestionare Clase">
+                <Border Background="White" CornerRadius="0,8,8,8" Padding="20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="250"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Adaugă Clasă Nouă" FontSize="18" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+                            <TextBlock Text="Nume Clasă (ex: 10 A):" Foreground="#7F8C8D" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding NumeClasaNoua, UpdateSourceTrigger=PropertyChanged}" Padding="8" Margin="0,0,0,20"/>
+
+                            <Button Content="Adaugă Clasă" Command="{Binding AdaugaClasaCommand}" Background="#2ECC71" Foreground="White" Padding="10" FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
+                        </StackPanel>
+
+                        <DataGrid Grid.Column="2" ItemsSource="{Binding ListaClase}" AutoGenerateColumns="False" CanUserAddRows="False" Background="White" RowHeight="35" HeadersVisibility="Column">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                                <DataGridTextColumn Header="Nume Clasă" Binding="{Binding Nume}" Width="*"/>
+                                <DataGridTemplateColumn Width="70">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Content="Șterge" Command="{Binding DataContext.StergeClasaCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" Background="#E74C3C" Foreground="White" BorderThickness="0" Padding="5,2" Cursor="Hand"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </TabItem>
+
+            <TabItem Header="🎓 Bază de date Elevi">
+                <Border Background="White" CornerRadius="0,8,8,8" Padding="20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="250"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Înmatriculare Elev" FontSize="18" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+                            <TextBlock Text="Nume:" Foreground="#7F8C8D" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding NumeElevNou, UpdateSourceTrigger=PropertyChanged}" Padding="8" Margin="0,0,0,10"/>
+
+                            <TextBlock Text="Prenume:" Foreground="#7F8C8D" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding PrenumeElevNou, UpdateSourceTrigger=PropertyChanged}" Padding="8" Margin="0,0,0,10"/>
+
+                            <TextBlock Text="Repartizare Clasă:" Foreground="#7F8C8D" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <ComboBox ItemsSource="{Binding ListaClase}" SelectedItem="{Binding ClasaSelectata}" DisplayMemberPath="Nume" Padding="8" Margin="0,0,0,10"/>
+
+                            <TextBlock Text="Asociază Cont (doar Elevi):" Foreground="#7F8C8D" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <ComboBox ItemsSource="{Binding ListaConturiElevi}" SelectedItem="{Binding ContSelectat}" DisplayMemberPath="Username" Padding="8" Margin="0,0,0,20"/>
+
+                            <Button Content="Înmatriculează Elev" Command="{Binding AdaugaElevCommand}" Background="#2ECC71" Foreground="White" Padding="10" FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
+                        </StackPanel>
+
+                        <Grid Grid.Column="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0" Background="#F8F9FA" Padding="10" Margin="0,0,0,15" CornerRadius="4">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Filtru Clasă:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#7F8C8D" Margin="0,0,10,0"/>
+
+                                    <ComboBox ItemsSource="{Binding OptiuniFiltruClase}" SelectedItem="{Binding FiltruClasaSelectat, UpdateSourceTrigger=PropertyChanged}" Width="130" Padding="5" Margin="0,0,25,0" Cursor="Hand"/>
+
+                                    <CheckBox Content="Sortează A-Z (Nume)" IsChecked="{Binding SortareAlfabeticaElevi, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="14" Foreground="#34495E" Cursor="Hand"/>
+                                </StackPanel>
+                            </Border>
+
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding ListaElevi}" AutoGenerateColumns="False" CanUserAddRows="False" Background="White" RowHeight="35" HeadersVisibility="Column">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40"/>
+                                    <DataGridTextColumn Header="Nume" Binding="{Binding Nume}" Width="*"/>
+                                    <DataGridTextColumn Header="Prenume" Binding="{Binding Prenume}" Width="*"/>
+                                    <DataGridTextColumn Header="Clasă" Binding="{Binding NumeClasa}" Width="80"/>
+                                    <DataGridTemplateColumn Width="70">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Content="Șterge" Command="{Binding DataContext.StergeElevCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" Background="#E74C3C" Foreground="White" BorderThickness="0" Padding="5,2" Cursor="Hand"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </TabItem>
+
+            <TabItem Header="👨‍🏫 Bază de date Profesori">
+                <Border Background="White" CornerRadius="0,8,8,8" Padding="20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="300"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Background="#F8F9FA" CornerRadius="8" Padding="10" Grid.Column="0">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" BorderThickness="0">
+                                <StackPanel Margin="0,0,5,0">
+                                    <TextBlock Text="Înregistrare Profesor" FontSize="18" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,15"/>
+
+                                    <TextBlock Text="Nume:" FontWeight="SemiBold" Foreground="#34495E" Margin="0,0,0,5"/>
+                                    <TextBox Text="{Binding NumeProfesorNou}" Padding="8" Margin="0,0,0,10" Background="White"/>
+
+                                    <TextBlock Text="Prenume:" FontWeight="SemiBold" Foreground="#34495E" Margin="0,0,0,5"/>
+                                    <TextBox Text="{Binding PrenumeProfesorNou}" Padding="8" Margin="0,0,0,10" Background="White"/>
+
+                                    <TextBlock Text="Asociază Cont Utilizator:" FontWeight="SemiBold" Foreground="#34495E" Margin="0,0,0,5"/>
+                                    <ComboBox ItemsSource="{Binding ListaConturiProfesori}" SelectedItem="{Binding ContProfesorSelectat}" DisplayMemberPath="Username" Padding="8" Margin="0,0,0,15" Background="White"/>
+
+                                    <TextBlock Text="Materiile predate (Ctrl pt sel. multiplă):" FontWeight="SemiBold" Foreground="#34495E" Margin="0,0,0,5"/>
+                                    <ListBox x:Name="ListaMateriiUI" ItemsSource="{Binding ListaMateriiDisponibile}" SelectionMode="Multiple" Height="85" Margin="0,0,0,15" Background="White"/>
+
+                                    <Button Content="➕ Salvează Profesor" Command="{Binding AdaugaProfesorCommand}" CommandParameter="{Binding ElementName=ListaMateriiUI}" Background="#2ECC71" Foreground="White" FontWeight="Bold" Padding="10" BorderThickness="0" Cursor="Hand">
+                                        <Button.Resources>
+                                            <Style TargetType="Border">
+                                                <Setter Property="CornerRadius" Value="4"/>
+                                            </Style>
+                                        </Button.Resources>
+                                    </Button>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+
+                        <Grid Grid.Column="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Lista Cadrelor Didactice" FontSize="18" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,15"/>
+
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding ListaProfesori}" AutoGenerateColumns="False" CanUserAddRows="False" Background="White" RowHeight="35" HeadersVisibility="Column">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Nume" Binding="{Binding Nume}" Width="*"/>
+                                    <DataGridTextColumn Header="Prenume" Binding="{Binding Prenume}" Width="*"/>
+                                    <DataGridTextColumn Header="Cont Asociat" Binding="{Binding UsernameAsociat}" Width="150"/>
+
+                                    <DataGridTemplateColumn Width="70">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Content="Șterge" Command="{Binding DataContext.StergeProfesorCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" Background="#E74C3C" Foreground="White" BorderThickness="0" Padding="5,2" Cursor="Hand">
+                                                    <Button.Resources>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="CornerRadius" Value="3"/>
+                                                        </Style>
+                                                    </Button.Resources>
+                                                </Button>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </TabItem>
+
+            <TabItem Header="📜 Istoric Modificări">
+                <Border Background="White" CornerRadius="0,8,8,8" Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Jurnal de Activitate (Audit Log)" FontSize="18" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,15"/>
+
+                        <DataGrid Grid.Row="1" ItemsSource="{Binding ListaIstoric}" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" Background="White" RowHeight="35" HeadersVisibility="Column">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Data / Ora" Binding="{Binding DataTimp, StringFormat=dd.MM.yyyy HH:mm:ss}" Width="150"/>
+                                <DataGridTextColumn Header="Rol" Binding="{Binding RolUtilizator}" Width="100"/>
+                                <DataGridTextColumn Header="Acțiune Efectuată" Binding="{Binding Actiune}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>

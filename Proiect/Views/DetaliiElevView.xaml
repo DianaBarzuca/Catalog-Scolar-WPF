@@ -1,0 +1,152 @@
+﻿<Window x:Class="Proiect.Views.DetaliiElevView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Situație Școlară Elev" Height="650" Width="1000"
+        WindowStartupLocation="CenterOwner"
+        Background="#F0F2F5">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="{Binding TitluFereastra}" FontSize="24" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Background="White" CornerRadius="8" Padding="15" Grid.Column="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Catalog Note" FontSize="18" FontWeight="SemiBold" Foreground="#34495E" Margin="0,0,0,15" Grid.Row="0"/>
+
+                    <Grid Margin="0,0,0,15" Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="70"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <ComboBox ItemsSource="{Binding ListaMaterii}" SelectedItem="{Binding MaterieSelectata}" Grid.Column="0" Margin="0,0,10,0" Padding="5" Cursor="Hand"/>
+
+                        <TextBox x:Name="txtNota" Text="{Binding ValoareNotaNoua, UpdateSourceTrigger=PropertyChanged}" Grid.Column="1" Margin="0,0,10,0" FontSize="16" TextAlignment="Center" ToolTip="Valoare notă (ex: 10)"/>
+
+                        <Button Content="Adaugă Notă" Command="{Binding AdaugaNotaCommand}" Grid.Column="2" Padding="15,5" Background="#2ECC71" Foreground="White" BorderThickness="0" Cursor="Hand" FontWeight="Bold">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="4"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </Grid>
+
+                    <DataGrid ItemsSource="{Binding ListaNote}" AutoGenerateColumns="False" CanUserAddRows="False" Background="White" RowHeight="35" Grid.Row="2" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Materie" Binding="{Binding NumeMaterie}" Width="*"/>
+                            <DataGridTextColumn Header="Notă" Binding="{Binding Valoare}" Width="60"/>
+                            <DataGridTextColumn Header="Data" Binding="{Binding DataNota, StringFormat=dd/MM/yyyy}" Width="90"/>
+
+                            <DataGridTemplateColumn Width="70">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="Șterge" Command="{Binding DataContext.StergeNotaCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" Background="#E74C3C" Foreground="White" BorderThickness="0" Padding="5,2" Cursor="Hand">
+                                            <Button.Resources>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="CornerRadius" Value="3"/>
+                                                </Style>
+                                            </Button.Resources>
+                                        </Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Text="Situație Medii" FontSize="16" FontWeight="SemiBold" Foreground="#34495E" Margin="0,15,0,10" Grid.Row="3"/>
+
+                    <DataGrid ItemsSource="{Binding ListaMedii}" AutoGenerateColumns="False" CanUserAddRows="False" Background="#F8F9FA" RowHeight="30" HeadersVisibility="None" Grid.Row="4" BorderThickness="1" BorderBrush="#E0E0E0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding Materie}" Width="*" FontWeight="SemiBold"/>
+                            <DataGridTextColumn Binding="{Binding ValoareMedie, StringFormat={}{0:N2}}" Width="60" FontWeight="Bold" Foreground="#2980B9"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <Border Background="White" CornerRadius="8" Padding="15" Grid.Column="2">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Evidență Absențe" FontSize="18" FontWeight="SemiBold" Foreground="#34495E" Margin="0,0,0,15" Grid.Row="0"/>
+
+                    <Grid Margin="0,0,0,15" Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="130"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <ComboBox ItemsSource="{Binding ListaMaterii}" SelectedItem="{Binding MaterieSelectata}" Grid.Column="0" Margin="0,0,10,0" Padding="5" Cursor="Hand"/>
+
+                        <DatePicker x:Name="dpDataAbsenta" SelectedDate="{Binding DataAbsentaSelectata}" Grid.Column="1" Margin="0,0,10,0"/>
+
+                        <Button Content="Adaugă Absență" Command="{Binding AdaugaAbsentaCommand}" Grid.Column="2" Padding="15,5" Background="#E74C3C" Foreground="White" BorderThickness="0" Cursor="Hand" FontWeight="Bold">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="4"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </Grid>
+
+                    <DataGrid ItemsSource="{Binding ListaAbsente}" AutoGenerateColumns="False" CanUserAddRows="False" Background="White" RowHeight="40" Grid.Row="2" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Materie" Binding="{Binding NumeMaterie}" Width="*"/>
+                            <DataGridTextColumn Header="Data" Binding="{Binding DataAbsenta, StringFormat=dd/MM/yyyy}" Width="90"/>
+                            <DataGridCheckBoxColumn Header="Motivată" Binding="{Binding Motivata}" Width="70" IsReadOnly="True"/>
+
+                            <DataGridTemplateColumn Header="Acțiuni" Width="140">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="Motiv" Command="{Binding DataContext.MotiveazaAbsentaCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" Background="#F39C12" Foreground="White" BorderThickness="0" Padding="8,2" Margin="0,0,5,0" Cursor="Hand">
+                                                <Button.Resources>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="CornerRadius" Value="3"/>
+                                                    </Style>
+                                                </Button.Resources>
+                                            </Button>
+                                            <Button Content="Șterge" Command="{Binding DataContext.StergeAbsentaCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" Background="#E74C3C" Foreground="White" BorderThickness="0" Padding="8,2" Cursor="Hand">
+                                                <Button.Resources>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="CornerRadius" Value="3"/>
+                                                    </Style>
+                                                </Button.Resources>
+                                            </Button>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

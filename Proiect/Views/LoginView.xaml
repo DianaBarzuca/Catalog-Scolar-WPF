@@ -1,0 +1,51 @@
+﻿<Window x:Class="Proiect.Views.LoginView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:viewmodels="clr-namespace:Proiect.ViewModels"
+        Title="Autentificare - Catalog Școlar" 
+        Height="450" Width="400"
+        WindowStartupLocation="CenterScreen" 
+        Background="#F0F2F5">
+    <Window.DataContext>
+        <viewmodels:LoginViewModel />
+    </Window.DataContext>
+
+    <Border Background="White" CornerRadius="10" Margin="40" Padding="30" 
+            VerticalAlignment="Center" HorizontalAlignment="Center">
+
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="4" Opacity="0.1" Direction="270" Color="Black"/>
+        </Border.Effect>
+
+        <StackPanel Width="250">
+
+            <TextBlock Text="Catalog Școlar" FontSize="26" FontWeight="Bold" 
+                       HorizontalAlignment="Center" Margin="0,0,0,30" Foreground="#2C3E50"/>
+
+            <TextBlock Text="Nume utilizator" Foreground="#7F8C8D" Margin="0,0,0,5" FontWeight="SemiBold"/>
+            <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" 
+                      KeyDown="Username_KeyDown" Padding="8" Margin="0,0,0,15" FontSize="14" BorderBrush="#BDC3C7" BorderThickness="1"/>
+
+            <TextBlock Text="Parolă" Foreground="#7F8C8D" Margin="0,0,0,5" FontWeight="SemiBold"/>
+            <PasswordBox x:Name="txtParola" Padding="8" Margin="0,0,0,5" FontSize="14" BorderBrush="#BDC3C7" BorderThickness="1"/>
+
+            <TextBlock Text="{Binding MesajEroare}" Foreground="#E74C3C" 
+                       FontSize="13" Margin="0,0,0,15" HorizontalAlignment="Center"
+                       TextWrapping="Wrap" FontWeight="SemiBold"/>
+
+            <Button Content="AUTENTIFICARE" 
+                    Command="{Binding LoginCommand}" 
+                    IsDefault="True"
+                    CommandParameter="{Binding ElementName=txtParola}"
+                    Background="#3498DB" Foreground="White" 
+                    FontSize="14" FontWeight="Bold" Padding="10" BorderThickness="0" Cursor="Hand">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="5"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+        </StackPanel>
+    </Border>
+</Window>
